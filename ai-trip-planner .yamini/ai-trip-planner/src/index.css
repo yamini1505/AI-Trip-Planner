@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme - Ocean / Teal Travel Aesthetic (RGB Space-Separated) */
+    --sky-main: 236, 246, 247;
+    --sky-top: 219, 238, 240;
+    --sky-bottom: 246, 251, 251;
+
+    --hero-heading: 9, 55, 66;
+    --hero-heading-gradient-start: 6, 46, 56;
+    --hero-heading-gradient-mid: 14, 96, 110;
+    --hero-heading-gradient-end: 34, 150, 161;
+
+    --hero-subtitle: 21, 92, 105;
+    --hero-description: 51, 116, 128;
+    --hero-accent: 20, 154, 158;
+    --footer-accent: 20, 154, 158;
+    --footer-title: 9, 55, 66;
+    --footer-text: 51, 116, 128;
+
+    --hero-button-bg: 12, 74, 84;
+    --hero-button-hover: 15, 99, 110;
+    --hero-button-text: 255, 255, 255;
+    --hero-button-border: transparent;
+    --hero-button-shadow: rgba(12, 74, 84, 0.18);
+
+    --hero-selection: 190, 231, 233;
+
+    --hero-overlay-start: rgba(236, 246, 247, 0.2);
+    --hero-overlay-mid: rgba(236, 246, 247, 0.05);
+    --hero-overlay-end: transparent;
+
+    --toggle-bg: transparent;
+    --toggle-border: #CFEBEC;
+    --toggle-icon: #0C4A54;
+
+    --scroll-line: #7FC8CB;
+    --scroll-dot: #2FA6AB;
+
+    --glass-card-bg: rgba(236, 246, 247, 0.58);
+    --glass-card-border: rgba(219, 238, 240, 0.4);
+
+    --site-bg: 236, 246, 247;
+    --site-text: 9, 40, 46;
+    
+    --visited-color: #1E9E7A;
+  }
+
+  .dark {
+    /* Background (RGB Space-Separated) - Ocean / Teal Dark */
+    --sky-main: 6, 20, 26;
+    --sky-top: 9, 28, 35;
+    --sky-bottom: 4, 14, 18;
+
+    /* Heading */
+    --hero-heading: 226, 247, 248;
+
+    /* Gradient */
+    --hero-heading-gradient-start: 236, 253, 253;
+    --hero-heading-gradient-mid: 168, 224, 227;
+    --hero-heading-gradient-end: 94, 184, 189;
+
+    /* Text */
+    --hero-subtitle: 158, 210, 213;
+    --hero-description: 118, 168, 172;
+
+    /* Accent */
+    --hero-accent: 45, 212, 191;
+    --footer-accent: var(--hero-accent);
+    --footer-title: 236, 253, 253;
+    --footer-text: 130, 178, 182;
+
+    /* Buttons */
+    --hero-button-bg: 10, 40, 46;
+    --hero-button-hover: 15, 66, 74;
+    --hero-button-text: 236, 253, 253;
+    --hero-button-border: rgba(94, 184, 189, 0.16);
+    --hero-button-shadow: rgba(0, 0, 0, 0.4);
+
+    /* Overlay */
+    --hero-overlay-start: rgba(4, 14, 18, 0.68);
+    --hero-overlay-mid: rgba(4, 14, 18, 0.30);
+    --hero-overlay-end: transparent;
+
+    /* Toggle */
+    --toggle-bg: rgba(9, 33, 39, 0.75);
+    --toggle-border: rgba(94, 184, 189, 0.25);
+    --toggle-icon: #7EE8DC;
+
+    /* Scrollbar */
+    --scroll-line: #1E6E71;
+    --scroll-dot: #45D4BF;
+
+    /* Glass */
+    --glass-card-bg: rgba(11, 36, 43, 0.55);
+    --glass-card-border: rgba(94, 184, 189, 0.1);
+
+    /* Base */
+    --site-bg: 6, 20, 26;
+    --site-text: 226, 247, 248;
+    --hero-selection: 15, 68, 74;
+    
+    --visited-color: #34D399;
+  }
+
+  html {
+    scroll-behavior: auto; /* Required for Lenis smooth scrolling */
+  }
+
+  body {
+    background-color: rgb(var(--site-bg)) !important;
+    color: rgb(var(--site-text)) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* Custom selection styling tied to design token */
+  ::selection {
+    background-color: rgb(var(--hero-selection));
+    color: #ffffff;
+  }
+
+  /* Base scrollbar styles matched to custom colors */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--sky-bottom));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-line);
+    border-radius: 5px;
+    border: 2px solid rgb(var(--sky-bottom));
+    transition: background-color 0.3s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-dot);
+  }
+
+  /* Touch responsiveness scrollbar fallback */
+  @media (hover: none) {
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+  }
+
+  /* Theme switch button star animation */
+  @keyframes pulse-star {
+    0%, 100% {
+      opacity: 0.1;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+
+  .np-star {
+    animation: pulse-star 3s ease-in-out infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(var(--site-bg)), 0 0 0 4px rgb(var(--hero-accent));
+  }
+}
+
+/* Custom design system components with !important overrides for absolute reliability */
+@layer components {
+  .header-custom {
+    background-color: rgba(var(--sky-main), 0.7) !important;
+    border-color: rgba(var(--hero-heading), 0.1) !important;
+    color: rgb(var(--site-text)) !important;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+  .dark .header-custom {
+    background-color: rgba(var(--sky-top), 0.7) !important;
+    border-color: var(--glass-card-border) !important;
+  }
+
+  .card-custom {
+    background-color: #ffffff !important;
+    border-color: rgba(var(--hero-heading), 0.08) !important;
+    color: rgb(var(--site-text)) !important;
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+  }
+  .dark .card-custom {
+    background-color: var(--glass-card-bg) !important;
+    border-color: var(--glass-card-border) !important;
+  }
+
+  .input-custom {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border-color: rgba(var(--hero-heading), 0.15) !important;
+    color: rgb(var(--site-text)) !important;
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+  }
+  .dark .input-custom {
+    background-color: var(--glass-card-bg) !important;
+    border-color: var(--glass-card-border) !important;
+  }
+
+  .btn-primary {
+    background-color: rgb(var(--hero-button-bg)) !important;
+    color: rgb(var(--hero-button-text)) !important;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+  }
+  .btn-primary:hover {
+    background-color: rgb(var(--hero-button-hover)) !important;
+  }
+  
+  .text-title-custom {
+    color: rgb(var(--hero-heading)) !important;
+    transition: color 0.4s ease;
+  }
+
+  .text-description-custom {
+    color: rgb(var(--hero-description)) !important;
+    transition: color 0.4s ease;
+  }
+  
+  .text-subtitle-custom {
+    color: rgb(var(--hero-subtitle)) !important;
+    transition: color 0.4s ease;
+  }
+
+  .pill-custom {
+    background-color: #ffffff !important;
+    border-color: rgba(var(--hero-heading), 0.15) !important;
+    color: rgba(var(--site-text), 0.7) !important;
+    transition: all 0.3s ease;
+  }
+  .pill-custom:hover {
+    border-color: rgb(var(--hero-accent)) !important;
+    color: rgb(var(--site-text)) !important;
+  }
+  .dark .pill-custom {
+    background-color: var(--glass-card-bg) !important;
+    border-color: var(--glass-card-border) !important;
+    color: rgba(var(--site-text), 0.7) !important;
+  }
+  .dark .pill-custom:hover {
+    border-color: rgb(var(--hero-accent)) !important;
+    color: rgb(var(--site-text)) !important;
+  }
+}
+
+@layer utilities {
+  /* Visual feedback while a stop is being dragged for reordering. */
+  .drag-ghost {
+    @apply opacity-40 scale-[0.98];
+  }
+  .drag-over {
+    border-color: rgb(var(--hero-accent)) !important;
+    background-color: rgba(var(--hero-accent), 0.05) !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+  .card-custom,
+  .glass-bg {
+    background: #ffffff !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
